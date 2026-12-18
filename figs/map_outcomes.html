@@ -1,0 +1,3117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_1af18865bd9fb39a89a510ed878e0b97 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_1af18865bd9fb39a89a510ed878e0b97" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_1af18865bd9fb39a89a510ed878e0b97 = L.map(
+                "map_1af18865bd9fb39a89a510ed878e0b97",
+                {
+                    center: [28.5685, -80.6115],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_6f928d9ec8280d55bd77a0f27ab9aec2 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6f928d9ec8280d55bd77a0f27ab9aec2.addTo(map_1af18865bd9fb39a89a510ed878e0b97);
+        
+    
+            var marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_7ca3f45a38d07857f64ef4ef6ddf3303 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_7290430cebeeabfa88518466873c0d67 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_35f133cb9f8372f784166abd98dcd2a6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5864eeaae7f1b4a9ed22096fc7e0bf97 = $(`<div id="html_5864eeaae7f1b4a9ed22096fc7e0bf97" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_35f133cb9f8372f784166abd98dcd2a6.setContent(html_5864eeaae7f1b4a9ed22096fc7e0bf97);
+            
+        
+
+        marker_7ca3f45a38d07857f64ef4ef6ddf3303.bindPopup(popup_35f133cb9f8372f784166abd98dcd2a6)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_7ca3f45a38d07857f64ef4ef6ddf3303.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_7ca3f45a38d07857f64ef4ef6ddf3303.setIcon(icon_7290430cebeeabfa88518466873c0d67);
+            
+    
+            var marker_d2b7c454f071a00b2f03cfebf8f0a4b9 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_84b76315d7a738428923522d11e85349 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0371752c748fa6e173f3783ec1322fb9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7be9daa76ca9130df036d62f76a47879 = $(`<div id="html_7be9daa76ca9130df036d62f76a47879" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_0371752c748fa6e173f3783ec1322fb9.setContent(html_7be9daa76ca9130df036d62f76a47879);
+            
+        
+
+        marker_d2b7c454f071a00b2f03cfebf8f0a4b9.bindPopup(popup_0371752c748fa6e173f3783ec1322fb9)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_d2b7c454f071a00b2f03cfebf8f0a4b9.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d2b7c454f071a00b2f03cfebf8f0a4b9.setIcon(icon_84b76315d7a738428923522d11e85349);
+            
+    
+            var marker_5c2bb8c9618b7875387f4d6be02f2b8e = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_a88c893d8971ccfa53550346017df2eb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f298250507e675c2bf1d81723f94fe2e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fc30eda178fda96b632e3b1e5ad8b4b7 = $(`<div id="html_fc30eda178fda96b632e3b1e5ad8b4b7" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_f298250507e675c2bf1d81723f94fe2e.setContent(html_fc30eda178fda96b632e3b1e5ad8b4b7);
+            
+        
+
+        marker_5c2bb8c9618b7875387f4d6be02f2b8e.bindPopup(popup_f298250507e675c2bf1d81723f94fe2e)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5c2bb8c9618b7875387f4d6be02f2b8e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5c2bb8c9618b7875387f4d6be02f2b8e.setIcon(icon_a88c893d8971ccfa53550346017df2eb);
+            
+    
+            var marker_57b6c9a5fa2683dcbdfbb0640cc7bc84 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_2fe71b10c5d8e16ca3607a69eb69c67b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7ea9b3cbaf6d4539fa4b791b80d9bcef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7699a92465809e2de8752172ee6ff620 = $(`<div id="html_7699a92465809e2de8752172ee6ff620" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_7ea9b3cbaf6d4539fa4b791b80d9bcef.setContent(html_7699a92465809e2de8752172ee6ff620);
+            
+        
+
+        marker_57b6c9a5fa2683dcbdfbb0640cc7bc84.bindPopup(popup_7ea9b3cbaf6d4539fa4b791b80d9bcef)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_57b6c9a5fa2683dcbdfbb0640cc7bc84.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_57b6c9a5fa2683dcbdfbb0640cc7bc84.setIcon(icon_2fe71b10c5d8e16ca3607a69eb69c67b);
+            
+    
+            var marker_0f58698402cafca67c27cc7ca3900eb0 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_4ab7260cd9c44034291e99824a12560c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_24c90710ec44f6486a46a3cab1034209 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0be713c8884419431ac148ecd36cb271 = $(`<div id="html_0be713c8884419431ac148ecd36cb271" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_24c90710ec44f6486a46a3cab1034209.setContent(html_0be713c8884419431ac148ecd36cb271);
+            
+        
+
+        marker_0f58698402cafca67c27cc7ca3900eb0.bindPopup(popup_24c90710ec44f6486a46a3cab1034209)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_0f58698402cafca67c27cc7ca3900eb0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0f58698402cafca67c27cc7ca3900eb0.setIcon(icon_4ab7260cd9c44034291e99824a12560c);
+            
+    
+            var marker_2f03f1f8c5f9f613a7dc218cafcedab2 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_40638b20297143acf6dde15fd5cc93a9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_de4d3b2b366d16255efecb2f8975c897 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7f3e065a18ef99f11985cf11d1bdaa3e = $(`<div id="html_7f3e065a18ef99f11985cf11d1bdaa3e" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_de4d3b2b366d16255efecb2f8975c897.setContent(html_7f3e065a18ef99f11985cf11d1bdaa3e);
+            
+        
+
+        marker_2f03f1f8c5f9f613a7dc218cafcedab2.bindPopup(popup_de4d3b2b366d16255efecb2f8975c897)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_2f03f1f8c5f9f613a7dc218cafcedab2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2f03f1f8c5f9f613a7dc218cafcedab2.setIcon(icon_40638b20297143acf6dde15fd5cc93a9);
+            
+    
+            var marker_22ec497dce48272a6fc43022ad86a2d3 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_0baca91b21be057f6b051a63fa4e3fb5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7c66933badaaef74ac3103460b45a0a8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_48a44df31a6dcea10d71e72ace5f84e9 = $(`<div id="html_48a44df31a6dcea10d71e72ace5f84e9" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_7c66933badaaef74ac3103460b45a0a8.setContent(html_48a44df31a6dcea10d71e72ace5f84e9);
+            
+        
+
+        marker_22ec497dce48272a6fc43022ad86a2d3.bindPopup(popup_7c66933badaaef74ac3103460b45a0a8)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_22ec497dce48272a6fc43022ad86a2d3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_22ec497dce48272a6fc43022ad86a2d3.setIcon(icon_0baca91b21be057f6b051a63fa4e3fb5);
+            
+    
+            var marker_3881064e59231a21a142a3181c18c02a = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_39e34d16aaa20fc3a4dcb2325166a0a0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5e964e477556151b349e4c516a2b96a0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0f8fdbaa3fbf45b2e2fcbc4c108d993f = $(`<div id="html_0f8fdbaa3fbf45b2e2fcbc4c108d993f" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_5e964e477556151b349e4c516a2b96a0.setContent(html_0f8fdbaa3fbf45b2e2fcbc4c108d993f);
+            
+        
+
+        marker_3881064e59231a21a142a3181c18c02a.bindPopup(popup_5e964e477556151b349e4c516a2b96a0)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_3881064e59231a21a142a3181c18c02a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3881064e59231a21a142a3181c18c02a.setIcon(icon_39e34d16aaa20fc3a4dcb2325166a0a0);
+            
+    
+            var marker_5002838a17cfb7504244bb96007e3bc2 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_57e119df04ae2f693d86925d1811ed7b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_474f1fb293ff242e876dfc069ac6a279 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_155985bf9f7ee92f809f7c804a3d86d7 = $(`<div id="html_155985bf9f7ee92f809f7c804a3d86d7" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_474f1fb293ff242e876dfc069ac6a279.setContent(html_155985bf9f7ee92f809f7c804a3d86d7);
+            
+        
+
+        marker_5002838a17cfb7504244bb96007e3bc2.bindPopup(popup_474f1fb293ff242e876dfc069ac6a279)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5002838a17cfb7504244bb96007e3bc2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5002838a17cfb7504244bb96007e3bc2.setIcon(icon_57e119df04ae2f693d86925d1811ed7b);
+            
+    
+            var marker_6e06aed3950f5d24418b13472fd5c6d4 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_c13529e44b00504109198c7b6d73f388 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fe7bc2100265340bf2ac37444f0cf530 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1c69b8e75d30b8a2d8f09e24d0f46197 = $(`<div id="html_1c69b8e75d30b8a2d8f09e24d0f46197" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_fe7bc2100265340bf2ac37444f0cf530.setContent(html_1c69b8e75d30b8a2d8f09e24d0f46197);
+            
+        
+
+        marker_6e06aed3950f5d24418b13472fd5c6d4.bindPopup(popup_fe7bc2100265340bf2ac37444f0cf530)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_6e06aed3950f5d24418b13472fd5c6d4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6e06aed3950f5d24418b13472fd5c6d4.setIcon(icon_c13529e44b00504109198c7b6d73f388);
+            
+    
+            var marker_d102df59bf580ea366b092903b3551e3 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_0150f9e67da56270b5885d29e18add00 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d67d212a83085a192d2b58057a47f815 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_98d33f2ba577f948d98c7c91e4008afe = $(`<div id="html_98d33f2ba577f948d98c7c91e4008afe" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_d67d212a83085a192d2b58057a47f815.setContent(html_98d33f2ba577f948d98c7c91e4008afe);
+            
+        
+
+        marker_d102df59bf580ea366b092903b3551e3.bindPopup(popup_d67d212a83085a192d2b58057a47f815)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_d102df59bf580ea366b092903b3551e3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d102df59bf580ea366b092903b3551e3.setIcon(icon_0150f9e67da56270b5885d29e18add00);
+            
+    
+            var marker_4b56b326dc580b7512b380a0e1a59518 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_d784a11bf3f3dd3f72aff1a5035e2500 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_573873a59e84bfa97c54d5f5113b7bcf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_404622b9a76fa47e53d51a23b631d6fa = $(`<div id="html_404622b9a76fa47e53d51a23b631d6fa" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_573873a59e84bfa97c54d5f5113b7bcf.setContent(html_404622b9a76fa47e53d51a23b631d6fa);
+            
+        
+
+        marker_4b56b326dc580b7512b380a0e1a59518.bindPopup(popup_573873a59e84bfa97c54d5f5113b7bcf)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_4b56b326dc580b7512b380a0e1a59518.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4b56b326dc580b7512b380a0e1a59518.setIcon(icon_d784a11bf3f3dd3f72aff1a5035e2500);
+            
+    
+            var marker_392a611c2a8d71e4270f7eb619af3703 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_74345190685223fcaadfedb7bcabbcf6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2d7a65359d05fb523306dd52094057f5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0a0e023ca870c96c83902387ecf4b9fa = $(`<div id="html_0a0e023ca870c96c83902387ecf4b9fa" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_2d7a65359d05fb523306dd52094057f5.setContent(html_0a0e023ca870c96c83902387ecf4b9fa);
+            
+        
+
+        marker_392a611c2a8d71e4270f7eb619af3703.bindPopup(popup_2d7a65359d05fb523306dd52094057f5)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_392a611c2a8d71e4270f7eb619af3703.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_392a611c2a8d71e4270f7eb619af3703.setIcon(icon_74345190685223fcaadfedb7bcabbcf6);
+            
+    
+            var marker_bc378aca7a5d25810a155f3450a98c61 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_e7c8ed77e248125c82669eae2675db02 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_eee793e9bb26dcfb7057174f155f34f4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d927a385e5041f1728c97b7f2207c5b3 = $(`<div id="html_d927a385e5041f1728c97b7f2207c5b3" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_eee793e9bb26dcfb7057174f155f34f4.setContent(html_d927a385e5041f1728c97b7f2207c5b3);
+            
+        
+
+        marker_bc378aca7a5d25810a155f3450a98c61.bindPopup(popup_eee793e9bb26dcfb7057174f155f34f4)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_bc378aca7a5d25810a155f3450a98c61.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_bc378aca7a5d25810a155f3450a98c61.setIcon(icon_e7c8ed77e248125c82669eae2675db02);
+            
+    
+            var marker_02cd502792ffe7f9db7ee529f436d566 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_5192ba937fc320ab3e8b99fe51b793f2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_638c4a7eb2a3e720988c153c4cca8b69 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_383fa0ac1f2a19fb430a83e652bb4443 = $(`<div id="html_383fa0ac1f2a19fb430a83e652bb4443" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_638c4a7eb2a3e720988c153c4cca8b69.setContent(html_383fa0ac1f2a19fb430a83e652bb4443);
+            
+        
+
+        marker_02cd502792ffe7f9db7ee529f436d566.bindPopup(popup_638c4a7eb2a3e720988c153c4cca8b69)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_02cd502792ffe7f9db7ee529f436d566.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_02cd502792ffe7f9db7ee529f436d566.setIcon(icon_5192ba937fc320ab3e8b99fe51b793f2);
+            
+    
+            var marker_7fa82c543794860c672278c13110397b = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_3a7b0b7b956eed0813c2f20283f6ba28 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f1ad83d946ea91278de3bfd7c0c50f87 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2eb9d249e60f46cd384a6f7747fb1a46 = $(`<div id="html_2eb9d249e60f46cd384a6f7747fb1a46" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_f1ad83d946ea91278de3bfd7c0c50f87.setContent(html_2eb9d249e60f46cd384a6f7747fb1a46);
+            
+        
+
+        marker_7fa82c543794860c672278c13110397b.bindPopup(popup_f1ad83d946ea91278de3bfd7c0c50f87)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_7fa82c543794860c672278c13110397b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_7fa82c543794860c672278c13110397b.setIcon(icon_3a7b0b7b956eed0813c2f20283f6ba28);
+            
+    
+            var marker_3bfc6fbbfe225550a346c80f9ef71f50 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_d64a490b56e764bf62ac0ff08dbafb6a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8f91282f8c055190d6506782c381cced = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dc612ff3d44b43312e63c811e11850b7 = $(`<div id="html_dc612ff3d44b43312e63c811e11850b7" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_8f91282f8c055190d6506782c381cced.setContent(html_dc612ff3d44b43312e63c811e11850b7);
+            
+        
+
+        marker_3bfc6fbbfe225550a346c80f9ef71f50.bindPopup(popup_8f91282f8c055190d6506782c381cced)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_3bfc6fbbfe225550a346c80f9ef71f50.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3bfc6fbbfe225550a346c80f9ef71f50.setIcon(icon_d64a490b56e764bf62ac0ff08dbafb6a);
+            
+    
+            var marker_d7c818743f8cfa3bb4ae4611a3af82b0 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_7e06eceb66f13c58161b1a3087e718ba = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3e3f6766b7c497775d14ea8ff4e0f79b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4629ed4836de41d700ebc8c24e053b0c = $(`<div id="html_4629ed4836de41d700ebc8c24e053b0c" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 1</div>`)[0];
+                popup_3e3f6766b7c497775d14ea8ff4e0f79b.setContent(html_4629ed4836de41d700ebc8c24e053b0c);
+            
+        
+
+        marker_d7c818743f8cfa3bb4ae4611a3af82b0.bindPopup(popup_3e3f6766b7c497775d14ea8ff4e0f79b)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_d7c818743f8cfa3bb4ae4611a3af82b0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d7c818743f8cfa3bb4ae4611a3af82b0.setIcon(icon_7e06eceb66f13c58161b1a3087e718ba);
+            
+    
+            var marker_1d53c63bb0f254a1b5a0e8fc1a9ce915 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_38f569eee4304afae28dd9eab9ba8bd6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cd8f206618cf888f21b16c514b60d0c7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ac7dab02b2963a9eb38a7af7f3bf14bf = $(`<div id="html_ac7dab02b2963a9eb38a7af7f3bf14bf" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 1</div>`)[0];
+                popup_cd8f206618cf888f21b16c514b60d0c7.setContent(html_ac7dab02b2963a9eb38a7af7f3bf14bf);
+            
+        
+
+        marker_1d53c63bb0f254a1b5a0e8fc1a9ce915.bindPopup(popup_cd8f206618cf888f21b16c514b60d0c7)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_1d53c63bb0f254a1b5a0e8fc1a9ce915.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1d53c63bb0f254a1b5a0e8fc1a9ce915.setIcon(icon_38f569eee4304afae28dd9eab9ba8bd6);
+            
+    
+            var marker_75c0fbb9b1b0ec68e0d84eab57e21e88 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_a524a6e7960d375a38244c88cba670e8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cf241b5e4ca4c949a096f06165dcf915 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ee4f6294619e81dd43499638f24795ba = $(`<div id="html_ee4f6294619e81dd43499638f24795ba" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_cf241b5e4ca4c949a096f06165dcf915.setContent(html_ee4f6294619e81dd43499638f24795ba);
+            
+        
+
+        marker_75c0fbb9b1b0ec68e0d84eab57e21e88.bindPopup(popup_cf241b5e4ca4c949a096f06165dcf915)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_75c0fbb9b1b0ec68e0d84eab57e21e88.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_75c0fbb9b1b0ec68e0d84eab57e21e88.setIcon(icon_a524a6e7960d375a38244c88cba670e8);
+            
+    
+            var marker_99006bed85975b2ad6f6d1da8970c4fd = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_08bf14a28e82fd0691719f44ad414465 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6f4419883df8721bd333a58fe627a092 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f416f714551cda18e5e9bd9d098d5fb2 = $(`<div id="html_f416f714551cda18e5e9bd9d098d5fb2" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 1</div>`)[0];
+                popup_6f4419883df8721bd333a58fe627a092.setContent(html_f416f714551cda18e5e9bd9d098d5fb2);
+            
+        
+
+        marker_99006bed85975b2ad6f6d1da8970c4fd.bindPopup(popup_6f4419883df8721bd333a58fe627a092)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_99006bed85975b2ad6f6d1da8970c4fd.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_99006bed85975b2ad6f6d1da8970c4fd.setIcon(icon_08bf14a28e82fd0691719f44ad414465);
+            
+    
+            var marker_5912dd1e2beb2c24eba0a5c683d97f37 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_b42300cb365ce61f3100a159b763c93a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_36bcedd74fa15a4dfda03fbf0fbe6f33 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6555209a6e5b5b2be28b6db04b084a85 = $(`<div id="html_6555209a6e5b5b2be28b6db04b084a85" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 1</div>`)[0];
+                popup_36bcedd74fa15a4dfda03fbf0fbe6f33.setContent(html_6555209a6e5b5b2be28b6db04b084a85);
+            
+        
+
+        marker_5912dd1e2beb2c24eba0a5c683d97f37.bindPopup(popup_36bcedd74fa15a4dfda03fbf0fbe6f33)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5912dd1e2beb2c24eba0a5c683d97f37.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5912dd1e2beb2c24eba0a5c683d97f37.setIcon(icon_b42300cb365ce61f3100a159b763c93a);
+            
+    
+            var marker_e59063fba72ce0775f6d834379d5db5d = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_217342ccd3e60a3878bd799222595a30 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_501184a73431aab9c28e734c84b51cc9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_19d22c0e4c164d36f018d05c3d6c9d2a = $(`<div id="html_19d22c0e4c164d36f018d05c3d6c9d2a" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 1</div>`)[0];
+                popup_501184a73431aab9c28e734c84b51cc9.setContent(html_19d22c0e4c164d36f018d05c3d6c9d2a);
+            
+        
+
+        marker_e59063fba72ce0775f6d834379d5db5d.bindPopup(popup_501184a73431aab9c28e734c84b51cc9)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_e59063fba72ce0775f6d834379d5db5d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e59063fba72ce0775f6d834379d5db5d.setIcon(icon_217342ccd3e60a3878bd799222595a30);
+            
+    
+            var marker_3fdd9c3a2d57ff41b537f213a22189ba = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_7fb38e4ebc32b60f7ecc365cb3acc697 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e2bf16be30849283f0db1af332247814 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c3d71ee566bf754ff9b116cd56e4f92e = $(`<div id="html_c3d71ee566bf754ff9b116cd56e4f92e" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 0</div>`)[0];
+                popup_e2bf16be30849283f0db1af332247814.setContent(html_c3d71ee566bf754ff9b116cd56e4f92e);
+            
+        
+
+        marker_3fdd9c3a2d57ff41b537f213a22189ba.bindPopup(popup_e2bf16be30849283f0db1af332247814)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_3fdd9c3a2d57ff41b537f213a22189ba.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3fdd9c3a2d57ff41b537f213a22189ba.setIcon(icon_7fb38e4ebc32b60f7ecc365cb3acc697);
+            
+    
+            var marker_51329031c8b3d1450666ecee3894e020 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_aa0e4185b56aa36d40e23c6be85c9e8c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bf0e1090fef922bc7b04dfc8d9827c9c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_498768fa632867e2b3bcd01b42c0a779 = $(`<div id="html_498768fa632867e2b3bcd01b42c0a779" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 1</div>`)[0];
+                popup_bf0e1090fef922bc7b04dfc8d9827c9c.setContent(html_498768fa632867e2b3bcd01b42c0a779);
+            
+        
+
+        marker_51329031c8b3d1450666ecee3894e020.bindPopup(popup_bf0e1090fef922bc7b04dfc8d9827c9c)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_51329031c8b3d1450666ecee3894e020.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_51329031c8b3d1450666ecee3894e020.setIcon(icon_aa0e4185b56aa36d40e23c6be85c9e8c);
+            
+    
+            var marker_d79904b287bf4efa222caf7296b354bb = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_992207efb1d7e81292973a35dd23bc3a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3d895a337923c280590ec8229317623b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c0790dc77c5a38b1def98914ad895d18 = $(`<div id="html_c0790dc77c5a38b1def98914ad895d18" style="width: 100.0%; height: 100.0%;">CCAFS LC-40 · class 1</div>`)[0];
+                popup_3d895a337923c280590ec8229317623b.setContent(html_c0790dc77c5a38b1def98914ad895d18);
+            
+        
+
+        marker_d79904b287bf4efa222caf7296b354bb.bindPopup(popup_3d895a337923c280590ec8229317623b)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_d79904b287bf4efa222caf7296b354bb.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d79904b287bf4efa222caf7296b354bb.setIcon(icon_992207efb1d7e81292973a35dd23bc3a);
+            
+    
+            var marker_bfdbdcee15ab50de38ccbe9b2d496c10 = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_f75b32771cfd26c126eecbdef6afaf0a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8c84b1ebb6fda38757994f0290e01549 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_06779ea54e63c6c5ddb85f8840019617 = $(`<div id="html_06779ea54e63c6c5ddb85f8840019617" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E · class 0</div>`)[0];
+                popup_8c84b1ebb6fda38757994f0290e01549.setContent(html_06779ea54e63c6c5ddb85f8840019617);
+            
+        
+
+        marker_bfdbdcee15ab50de38ccbe9b2d496c10.bindPopup(popup_8c84b1ebb6fda38757994f0290e01549)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_bfdbdcee15ab50de38ccbe9b2d496c10.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_bfdbdcee15ab50de38ccbe9b2d496c10.setIcon(icon_f75b32771cfd26c126eecbdef6afaf0a);
+            
+    
+            var marker_bdfc0f2fd27430b061fd49493457ee02 = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_fdbb65f3a38b9e25d0bec7287f73aaa9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_74bf99e6228d877dbbd516a7127735ec = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c78140eb46029b29d9a8e84561318c6b = $(`<div id="html_c78140eb46029b29d9a8e84561318c6b" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E · class 0</div>`)[0];
+                popup_74bf99e6228d877dbbd516a7127735ec.setContent(html_c78140eb46029b29d9a8e84561318c6b);
+            
+        
+
+        marker_bdfc0f2fd27430b061fd49493457ee02.bindPopup(popup_74bf99e6228d877dbbd516a7127735ec)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_bdfc0f2fd27430b061fd49493457ee02.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_bdfc0f2fd27430b061fd49493457ee02.setIcon(icon_fdbb65f3a38b9e25d0bec7287f73aaa9);
+            
+    
+            var marker_eb22027a8a5336e735685fd8cf2ca105 = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_8e1915cec8618e3aa3e761cb35041866 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8ebfc218ee1c6f218abf40825d5334ea = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_80b74ff969440ce64bcfa1bc5b7a9bb0 = $(`<div id="html_80b74ff969440ce64bcfa1bc5b7a9bb0" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E · class 1</div>`)[0];
+                popup_8ebfc218ee1c6f218abf40825d5334ea.setContent(html_80b74ff969440ce64bcfa1bc5b7a9bb0);
+            
+        
+
+        marker_eb22027a8a5336e735685fd8cf2ca105.bindPopup(popup_8ebfc218ee1c6f218abf40825d5334ea)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_eb22027a8a5336e735685fd8cf2ca105.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_eb22027a8a5336e735685fd8cf2ca105.setIcon(icon_8e1915cec8618e3aa3e761cb35041866);
+            
+    
+            var marker_0676e2be42d844266ed48e9031820687 = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_7858dabeed21ef92b7a644fcc23037d7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6e6681c56338caa33a43b80f201107f1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_db7b165ecfd2bd88305b12a16a5b24ae = $(`<div id="html_db7b165ecfd2bd88305b12a16a5b24ae" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E · class 1</div>`)[0];
+                popup_6e6681c56338caa33a43b80f201107f1.setContent(html_db7b165ecfd2bd88305b12a16a5b24ae);
+            
+        
+
+        marker_0676e2be42d844266ed48e9031820687.bindPopup(popup_6e6681c56338caa33a43b80f201107f1)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_0676e2be42d844266ed48e9031820687.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0676e2be42d844266ed48e9031820687.setIcon(icon_7858dabeed21ef92b7a644fcc23037d7);
+            
+    
+            var marker_c23186a03c03a039eb94ca9ced0d0303 = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_8e84474f4103fce1ac8e170cd4ad51be = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f966e87b015d9ccbfc8a1a1c430e77a2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_915633e2aec500541a266644bc50b6ff = $(`<div id="html_915633e2aec500541a266644bc50b6ff" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E · class 1</div>`)[0];
+                popup_f966e87b015d9ccbfc8a1a1c430e77a2.setContent(html_915633e2aec500541a266644bc50b6ff);
+            
+        
+
+        marker_c23186a03c03a039eb94ca9ced0d0303.bindPopup(popup_f966e87b015d9ccbfc8a1a1c430e77a2)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_c23186a03c03a039eb94ca9ced0d0303.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c23186a03c03a039eb94ca9ced0d0303.setIcon(icon_8e84474f4103fce1ac8e170cd4ad51be);
+            
+    
+            var marker_5c7ecfd1a77645b13b2f0d4518179a02 = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_f4fe1522dd944957010d1eb1cb74d73a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_960318b49b40f97d058995e079b727de = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_83edbc5b5febc1e209737892d419e0cf = $(`<div id="html_83edbc5b5febc1e209737892d419e0cf" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E · class 1</div>`)[0];
+                popup_960318b49b40f97d058995e079b727de.setContent(html_83edbc5b5febc1e209737892d419e0cf);
+            
+        
+
+        marker_5c7ecfd1a77645b13b2f0d4518179a02.bindPopup(popup_960318b49b40f97d058995e079b727de)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5c7ecfd1a77645b13b2f0d4518179a02.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5c7ecfd1a77645b13b2f0d4518179a02.setIcon(icon_f4fe1522dd944957010d1eb1cb74d73a);
+            
+    
+            var marker_8d859066621080e4f133a752afbdb7ba = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_46468bbb7e1cffa9df4d8e1c12887204 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_60114bcc491f4bd402705f0cb02f4dff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_410de7a0a6362944ace18904475e8cca = $(`<div id="html_410de7a0a6362944ace18904475e8cca" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E · class 0</div>`)[0];
+                popup_60114bcc491f4bd402705f0cb02f4dff.setContent(html_410de7a0a6362944ace18904475e8cca);
+            
+        
+
+        marker_8d859066621080e4f133a752afbdb7ba.bindPopup(popup_60114bcc491f4bd402705f0cb02f4dff)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_8d859066621080e4f133a752afbdb7ba.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8d859066621080e4f133a752afbdb7ba.setIcon(icon_46468bbb7e1cffa9df4d8e1c12887204);
+            
+    
+            var marker_3135766044b37489b837548244030989 = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_2a216f4e4ccb19b75cf95b60832cef42 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_31ceb0dab60885b5ab93095d48d1b66e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ba4475629a90beef2e2c93566f1c0b3d = $(`<div id="html_ba4475629a90beef2e2c93566f1c0b3d" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E · class 0</div>`)[0];
+                popup_31ceb0dab60885b5ab93095d48d1b66e.setContent(html_ba4475629a90beef2e2c93566f1c0b3d);
+            
+        
+
+        marker_3135766044b37489b837548244030989.bindPopup(popup_31ceb0dab60885b5ab93095d48d1b66e)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_3135766044b37489b837548244030989.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3135766044b37489b837548244030989.setIcon(icon_2a216f4e4ccb19b75cf95b60832cef42);
+            
+    
+            var marker_5e33f1aa5f27c7ef588e5b004556ee6a = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_a14b9fb6d45ef2ea0f3a45162e65fe3d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9e16ed2692f2819fec9463e062d0d07d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_00116690cfeb7dcef931dcc70cd254ad = $(`<div id="html_00116690cfeb7dcef931dcc70cd254ad" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E · class 0</div>`)[0];
+                popup_9e16ed2692f2819fec9463e062d0d07d.setContent(html_00116690cfeb7dcef931dcc70cd254ad);
+            
+        
+
+        marker_5e33f1aa5f27c7ef588e5b004556ee6a.bindPopup(popup_9e16ed2692f2819fec9463e062d0d07d)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5e33f1aa5f27c7ef588e5b004556ee6a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5e33f1aa5f27c7ef588e5b004556ee6a.setIcon(icon_a14b9fb6d45ef2ea0f3a45162e65fe3d);
+            
+    
+            var marker_cf2e69b3eaa7723d17a36560ef52d8ea = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_ddc3e4af4509e8cc6d586cbad5b9b9d1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f22b57ea61a26082223bc0c7e295d156 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_beb2b96ea7607a86bad38287f814f9cb = $(`<div id="html_beb2b96ea7607a86bad38287f814f9cb" style="width: 100.0%; height: 100.0%;">VAFB SLC-4E · class 0</div>`)[0];
+                popup_f22b57ea61a26082223bc0c7e295d156.setContent(html_beb2b96ea7607a86bad38287f814f9cb);
+            
+        
+
+        marker_cf2e69b3eaa7723d17a36560ef52d8ea.bindPopup(popup_f22b57ea61a26082223bc0c7e295d156)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_cf2e69b3eaa7723d17a36560ef52d8ea.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cf2e69b3eaa7723d17a36560ef52d8ea.setIcon(icon_ddc3e4af4509e8cc6d586cbad5b9b9d1);
+            
+    
+            var marker_9322e47e08066661ec98beacd2c601b4 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_ce6c63a1c398dd86477e7542b7deb39d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f89364728aa11bcd5baac76c0f1fba3e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_07ba456c77b7baa9b79115f3eac475f8 = $(`<div id="html_07ba456c77b7baa9b79115f3eac475f8" style="width: 100.0%; height: 100.0%;">KSC LC-39A · class 1</div>`)[0];
+                popup_f89364728aa11bcd5baac76c0f1fba3e.setContent(html_07ba456c77b7baa9b79115f3eac475f8);
+            
+        
+
+        marker_9322e47e08066661ec98beacd2c601b4.bindPopup(popup_f89364728aa11bcd5baac76c0f1fba3e)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_9322e47e08066661ec98beacd2c601b4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9322e47e08066661ec98beacd2c601b4.setIcon(icon_ce6c63a1c398dd86477e7542b7deb39d);
+            
+    
+            var marker_406503d943409515057c04202e26745a = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_8fc2120f5e8f537dd7b546b904cbdb61 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_743b569f8fe834924340b10d6bd54674 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f75c9984ee65aa55f66afa867c8850d8 = $(`<div id="html_f75c9984ee65aa55f66afa867c8850d8" style="width: 100.0%; height: 100.0%;">KSC LC-39A · class 0</div>`)[0];
+                popup_743b569f8fe834924340b10d6bd54674.setContent(html_f75c9984ee65aa55f66afa867c8850d8);
+            
+        
+
+        marker_406503d943409515057c04202e26745a.bindPopup(popup_743b569f8fe834924340b10d6bd54674)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_406503d943409515057c04202e26745a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_406503d943409515057c04202e26745a.setIcon(icon_8fc2120f5e8f537dd7b546b904cbdb61);
+            
+    
+            var marker_272b8acef1b0a37f436ed557cf7c8745 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_97b62d65aadb3e2d038e6c628ab6ee0a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_09ed1090e4ca6f7b2bf1e153ff67c88f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8110e5d4b5337229fdfb7092a37299de = $(`<div id="html_8110e5d4b5337229fdfb7092a37299de" style="width: 100.0%; height: 100.0%;">KSC LC-39A · class 1</div>`)[0];
+                popup_09ed1090e4ca6f7b2bf1e153ff67c88f.setContent(html_8110e5d4b5337229fdfb7092a37299de);
+            
+        
+
+        marker_272b8acef1b0a37f436ed557cf7c8745.bindPopup(popup_09ed1090e4ca6f7b2bf1e153ff67c88f)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_272b8acef1b0a37f436ed557cf7c8745.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_272b8acef1b0a37f436ed557cf7c8745.setIcon(icon_97b62d65aadb3e2d038e6c628ab6ee0a);
+            
+    
+            var marker_074033358dd11afb3689241b89e01896 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_bfab547cbbb4a4dac99476701a811a6e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4d4c9ac6785cf9714e47daf222147146 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f9c01f5a89315839d568f2b03da5db73 = $(`<div id="html_f9c01f5a89315839d568f2b03da5db73" style="width: 100.0%; height: 100.0%;">KSC LC-39A · class 1</div>`)[0];
+                popup_4d4c9ac6785cf9714e47daf222147146.setContent(html_f9c01f5a89315839d568f2b03da5db73);
+            
+        
+
+        marker_074033358dd11afb3689241b89e01896.bindPopup(popup_4d4c9ac6785cf9714e47daf222147146)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_074033358dd11afb3689241b89e01896.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_074033358dd11afb3689241b89e01896.setIcon(icon_bfab547cbbb4a4dac99476701a811a6e);
+            
+    
+            var marker_28976267654b5b1c6d702311ceac0a64 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_857bafc79ade83c11264be42967f1529 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1508158a747dca2f7eb7ebd3d126b4aa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_23224a0e2680a4f409a77007c7d466c5 = $(`<div id="html_23224a0e2680a4f409a77007c7d466c5" style="width: 100.0%; height: 100.0%;">KSC LC-39A · class 0</div>`)[0];
+                popup_1508158a747dca2f7eb7ebd3d126b4aa.setContent(html_23224a0e2680a4f409a77007c7d466c5);
+            
+        
+
+        marker_28976267654b5b1c6d702311ceac0a64.bindPopup(popup_1508158a747dca2f7eb7ebd3d126b4aa)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_28976267654b5b1c6d702311ceac0a64.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_28976267654b5b1c6d702311ceac0a64.setIcon(icon_857bafc79ade83c11264be42967f1529);
+            
+    
+            var marker_61f827987b75d25f503eb6130cc1006c = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_08fdc705a6596013c78b483323b85528 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b5f40802b6b67bd368c0b7e37b1d066a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bb2dd68370fd35cf2e650a6ccf15e0cb = $(`<div id="html_bb2dd68370fd35cf2e650a6ccf15e0cb" style="width: 100.0%; height: 100.0%;">KSC LC-39A · class 1</div>`)[0];
+                popup_b5f40802b6b67bd368c0b7e37b1d066a.setContent(html_bb2dd68370fd35cf2e650a6ccf15e0cb);
+            
+        
+
+        marker_61f827987b75d25f503eb6130cc1006c.bindPopup(popup_b5f40802b6b67bd368c0b7e37b1d066a)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_61f827987b75d25f503eb6130cc1006c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_61f827987b75d25f503eb6130cc1006c.setIcon(icon_08fdc705a6596013c78b483323b85528);
+            
+    
+            var marker_ae50b0e03e8c48bf288ec9ae85009e8b = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_b7028017d3f063f60602e4d4505ac779 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9a5d4c23c96156c1e1008c9efc862d27 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9134d97d5718990f8d0bdc9217a368cb = $(`<div id="html_9134d97d5718990f8d0bdc9217a368cb" style="width: 100.0%; height: 100.0%;">KSC LC-39A · class 1</div>`)[0];
+                popup_9a5d4c23c96156c1e1008c9efc862d27.setContent(html_9134d97d5718990f8d0bdc9217a368cb);
+            
+        
+
+        marker_ae50b0e03e8c48bf288ec9ae85009e8b.bindPopup(popup_9a5d4c23c96156c1e1008c9efc862d27)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_ae50b0e03e8c48bf288ec9ae85009e8b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ae50b0e03e8c48bf288ec9ae85009e8b.setIcon(icon_b7028017d3f063f60602e4d4505ac779);
+            
+    
+            var marker_d3416e3dd895e259b43b64d0da3df4aa = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_53db30147f17e05e6c8af44174dca6fb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4b6719099613dffce797dc3ce38fffd4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_801e609914b08e0a597296b3e879d93a = $(`<div id="html_801e609914b08e0a597296b3e879d93a" style="width: 100.0%; height: 100.0%;">KSC LC-39A · class 0</div>`)[0];
+                popup_4b6719099613dffce797dc3ce38fffd4.setContent(html_801e609914b08e0a597296b3e879d93a);
+            
+        
+
+        marker_d3416e3dd895e259b43b64d0da3df4aa.bindPopup(popup_4b6719099613dffce797dc3ce38fffd4)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_d3416e3dd895e259b43b64d0da3df4aa.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d3416e3dd895e259b43b64d0da3df4aa.setIcon(icon_53db30147f17e05e6c8af44174dca6fb);
+            
+    
+            var marker_5afd319dcdeb4705fd83f0078caf9812 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_5214b41e20b6646dd4530fbd6141c2d4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_622af2b5b2b2c83e186cde588419c2e8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eb28b9f56ecdd60f5e275894c9eac1a7 = $(`<div id="html_eb28b9f56ecdd60f5e275894c9eac1a7" style="width: 100.0%; height: 100.0%;">KSC LC-39A · class 1</div>`)[0];
+                popup_622af2b5b2b2c83e186cde588419c2e8.setContent(html_eb28b9f56ecdd60f5e275894c9eac1a7);
+            
+        
+
+        marker_5afd319dcdeb4705fd83f0078caf9812.bindPopup(popup_622af2b5b2b2c83e186cde588419c2e8)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5afd319dcdeb4705fd83f0078caf9812.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5afd319dcdeb4705fd83f0078caf9812.setIcon(icon_5214b41e20b6646dd4530fbd6141c2d4);
+            
+    
+            var marker_dc08f8cce2740b5a8d0e207bded9f83d = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_69ae94a5d727ff964ac957de3195b53b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_25b13f9575a49bb60864cfc43458230c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_99ce421d289717ddf24cdc02c6330ba9 = $(`<div id="html_99ce421d289717ddf24cdc02c6330ba9" style="width: 100.0%; height: 100.0%;">KSC LC-39A · class 1</div>`)[0];
+                popup_25b13f9575a49bb60864cfc43458230c.setContent(html_99ce421d289717ddf24cdc02c6330ba9);
+            
+        
+
+        marker_dc08f8cce2740b5a8d0e207bded9f83d.bindPopup(popup_25b13f9575a49bb60864cfc43458230c)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_dc08f8cce2740b5a8d0e207bded9f83d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_dc08f8cce2740b5a8d0e207bded9f83d.setIcon(icon_69ae94a5d727ff964ac957de3195b53b);
+            
+    
+            var marker_5963c208c8bf3fad8cbd460749d16381 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_73057558ea92109785e866b9829aaf8f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8d0c47bded62ad17f63e8f204a80f90c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_56abaf48c95922b75fddab1afa532925 = $(`<div id="html_56abaf48c95922b75fddab1afa532925" style="width: 100.0%; height: 100.0%;">KSC LC-39A · class 1</div>`)[0];
+                popup_8d0c47bded62ad17f63e8f204a80f90c.setContent(html_56abaf48c95922b75fddab1afa532925);
+            
+        
+
+        marker_5963c208c8bf3fad8cbd460749d16381.bindPopup(popup_8d0c47bded62ad17f63e8f204a80f90c)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5963c208c8bf3fad8cbd460749d16381.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5963c208c8bf3fad8cbd460749d16381.setIcon(icon_73057558ea92109785e866b9829aaf8f);
+            
+    
+            var marker_dd8aa73d60f16eb0a97f195572d3fe38 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_81c91f049741426232d2a301ed3f05d4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_28dce62d53398fb8b6a75339799f75c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_089fea02d85584dfc16e29480a18ad8a = $(`<div id="html_089fea02d85584dfc16e29480a18ad8a" style="width: 100.0%; height: 100.0%;">KSC LC-39A · class 1</div>`)[0];
+                popup_28dce62d53398fb8b6a75339799f75c1.setContent(html_089fea02d85584dfc16e29480a18ad8a);
+            
+        
+
+        marker_dd8aa73d60f16eb0a97f195572d3fe38.bindPopup(popup_28dce62d53398fb8b6a75339799f75c1)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_dd8aa73d60f16eb0a97f195572d3fe38.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_dd8aa73d60f16eb0a97f195572d3fe38.setIcon(icon_81c91f049741426232d2a301ed3f05d4);
+            
+    
+            var marker_f27420396cff78658b925f1c27b1ab91 = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_343e9213583bac097cc37b14eead5754 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b6d2032dfb9e92d6f60660d86d9cea91 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_66e5398b868a64a4f6ff837e1391591a = $(`<div id="html_66e5398b868a64a4f6ff837e1391591a" style="width: 100.0%; height: 100.0%;">KSC LC-39A · class 1</div>`)[0];
+                popup_b6d2032dfb9e92d6f60660d86d9cea91.setContent(html_66e5398b868a64a4f6ff837e1391591a);
+            
+        
+
+        marker_f27420396cff78658b925f1c27b1ab91.bindPopup(popup_b6d2032dfb9e92d6f60660d86d9cea91)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_f27420396cff78658b925f1c27b1ab91.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f27420396cff78658b925f1c27b1ab91.setIcon(icon_343e9213583bac097cc37b14eead5754);
+            
+    
+            var marker_90171e15a10a6058da08987557f4a2c3 = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_4b74538543222d3832a156d0bc2bdfbc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1306a8af8cdabb11c03372a9309b6386 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_19b589ace73c258ebe6fb44a1928aef8 = $(`<div id="html_19b589ace73c258ebe6fb44a1928aef8" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 · class 1</div>`)[0];
+                popup_1306a8af8cdabb11c03372a9309b6386.setContent(html_19b589ace73c258ebe6fb44a1928aef8);
+            
+        
+
+        marker_90171e15a10a6058da08987557f4a2c3.bindPopup(popup_1306a8af8cdabb11c03372a9309b6386)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_90171e15a10a6058da08987557f4a2c3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_90171e15a10a6058da08987557f4a2c3.setIcon(icon_4b74538543222d3832a156d0bc2bdfbc);
+            
+    
+            var marker_13df9b1fac7342df52f1336d4494b849 = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_4d6e40c328e514425b12e8514371db33 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a989b2d8cb09dcdb7d9e965c30a61fb4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f4d1eb046b4a84576372bb7018847e1d = $(`<div id="html_f4d1eb046b4a84576372bb7018847e1d" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 · class 1</div>`)[0];
+                popup_a989b2d8cb09dcdb7d9e965c30a61fb4.setContent(html_f4d1eb046b4a84576372bb7018847e1d);
+            
+        
+
+        marker_13df9b1fac7342df52f1336d4494b849.bindPopup(popup_a989b2d8cb09dcdb7d9e965c30a61fb4)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_13df9b1fac7342df52f1336d4494b849.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_13df9b1fac7342df52f1336d4494b849.setIcon(icon_4d6e40c328e514425b12e8514371db33);
+            
+    
+            var marker_7b50818c3c0ed13d37d76e78a1cb13ce = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_23824cb951cf3dd211307cbc49dd2416 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d206e790656d69b8a6947f409e2b977c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9c9094416d49aad2cb2a2c6e0484dcad = $(`<div id="html_9c9094416d49aad2cb2a2c6e0484dcad" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 · class 0</div>`)[0];
+                popup_d206e790656d69b8a6947f409e2b977c.setContent(html_9c9094416d49aad2cb2a2c6e0484dcad);
+            
+        
+
+        marker_7b50818c3c0ed13d37d76e78a1cb13ce.bindPopup(popup_d206e790656d69b8a6947f409e2b977c)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_7b50818c3c0ed13d37d76e78a1cb13ce.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_7b50818c3c0ed13d37d76e78a1cb13ce.setIcon(icon_23824cb951cf3dd211307cbc49dd2416);
+            
+    
+            var marker_2eb603497dc581b91c87046c6b53dc19 = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_f93f1abdaca996e4b8dabc2eacf130bb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a82080a546537009102b9ef4dad9121b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e7b63daff46666f0d4493d2a21bbffd6 = $(`<div id="html_e7b63daff46666f0d4493d2a21bbffd6" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 · class 0</div>`)[0];
+                popup_a82080a546537009102b9ef4dad9121b.setContent(html_e7b63daff46666f0d4493d2a21bbffd6);
+            
+        
+
+        marker_2eb603497dc581b91c87046c6b53dc19.bindPopup(popup_a82080a546537009102b9ef4dad9121b)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_2eb603497dc581b91c87046c6b53dc19.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2eb603497dc581b91c87046c6b53dc19.setIcon(icon_f93f1abdaca996e4b8dabc2eacf130bb);
+            
+    
+            var marker_6f6e670da993801f00882b05dd6e3813 = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_ae66ddad48cf9f60ef5aeef264f66e1d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0320c590d1ceeb8a733838441ebe8324 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d28fcfdc4681a47a729289ed0fda23aa = $(`<div id="html_d28fcfdc4681a47a729289ed0fda23aa" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 · class 0</div>`)[0];
+                popup_0320c590d1ceeb8a733838441ebe8324.setContent(html_d28fcfdc4681a47a729289ed0fda23aa);
+            
+        
+
+        marker_6f6e670da993801f00882b05dd6e3813.bindPopup(popup_0320c590d1ceeb8a733838441ebe8324)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_6f6e670da993801f00882b05dd6e3813.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6f6e670da993801f00882b05dd6e3813.setIcon(icon_ae66ddad48cf9f60ef5aeef264f66e1d);
+            
+    
+            var marker_9f132dd082a12de4c1d42677365603ee = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_5881e1a43440341c4b9b609a2e11db32 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_44dc30332073348e82a4082da9659caa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0dd8397c36ce79b4f94b9fe532ac5bd4 = $(`<div id="html_0dd8397c36ce79b4f94b9fe532ac5bd4" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 · class 1</div>`)[0];
+                popup_44dc30332073348e82a4082da9659caa.setContent(html_0dd8397c36ce79b4f94b9fe532ac5bd4);
+            
+        
+
+        marker_9f132dd082a12de4c1d42677365603ee.bindPopup(popup_44dc30332073348e82a4082da9659caa)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_9f132dd082a12de4c1d42677365603ee.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9f132dd082a12de4c1d42677365603ee.setIcon(icon_5881e1a43440341c4b9b609a2e11db32);
+            
+    
+            var marker_cc3407c9c3a1ee989712dd0e99b8bba4 = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b);
+        
+    
+            var icon_19ea4aac23a43195b22577c8610ed450 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_537adc7649c8c9e62ff6e4a21c5b4c7c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e0b068715cf8c9b03548ccaede187ba8 = $(`<div id="html_e0b068715cf8c9b03548ccaede187ba8" style="width: 100.0%; height: 100.0%;">CCAFS SLC-40 · class 0</div>`)[0];
+                popup_537adc7649c8c9e62ff6e4a21c5b4c7c.setContent(html_e0b068715cf8c9b03548ccaede187ba8);
+            
+        
+
+        marker_cc3407c9c3a1ee989712dd0e99b8bba4.bindPopup(popup_537adc7649c8c9e62ff6e4a21c5b4c7c)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_cc3407c9c3a1ee989712dd0e99b8bba4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_cc3407c9c3a1ee989712dd0e99b8bba4.setIcon(icon_19ea4aac23a43195b22577c8610ed450);
+            
+    
+            marker_cluster_4a3960a5e915c096a13b4bc4aa9cf17b.addTo(map_1af18865bd9fb39a89a510ed878e0b97);
+        
+</script>
+</html>
